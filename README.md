@@ -6,11 +6,12 @@ A lightweight, responsive 2D casino-style Slot Machine game built with **Unity 6
 
 ---
 
-## Screenshots
-*(Place captured screenshots in `Assets/Documentation/Screenshots/` and update the links below)*
-- **Main Casino Interface:** `Assets/Documentation/Screenshots/main_interface.png` *(Pending capture)*
-- **Reels Spinning:** `Assets/Documentation/Screenshots/reels_spinning.png` *(Pending capture)*
-- **Winning Combination:** `Assets/Documentation/Screenshots/winning_combination.png` *(Pending capture)*
+## Screenshots / Gameplay Preview
+
+| Main Casino Interface | Reels Spinning | Spin Result |
+| :---: | :---: | :---: |
+| ![Main Interface](Assets/Documentation/Screenshots/main_interface.png) | ![Reels Spinning](Assets/Documentation/Screenshots/reels_spinning.png) | ![Spin Result](Assets/Documentation/Screenshots/winning_combination.png) |
+| *Main slot machine interface (`CREDITS: 1000`, `BET: 10`, `SOUND: ON`)* | *Reels spinning (`REELS SPINNING...`, controls locked)* | *Post-spin result evaluation (`Symbol 4 \| Symbol 3 \| Symbol 4`)* |
 
 ---
 
