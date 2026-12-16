@@ -1,27 +1,50 @@
 # 2D Slot Machine Game (Unity 6)
 
-A lightweight, responsive 2D casino-style Slot Machine game built with **Unity 6 (`6000.7.0f1`)**, **2D URP**, **C#**, and **uGUI / TextMeshPro**.
+A lightweight, responsive 2D casino-style Slot Machine game built with **Unity 6 (`6000.7.0f1`)**, **2D URP**, **C#**, and **uGUI / TextMeshPro**. Designed with clean separation between `ScriptableObject` data, UI presentation, reel coroutines, and audio management.
 
-## Features
-- **3×3 Reel Matrix:** Three vertical reels with three visible rows each, clipped cleanly via `RectMask2D`.
+**Repository:** https://github.com/sreecharantomail-arch/Unity-Slot-Machine
+
+---
+
+## Screenshots
+*(Place captured screenshots in `Assets/Documentation/Screenshots/` and update the links below)*
+- **Main Casino Interface:** `Assets/Documentation/Screenshots/main_interface.png` *(Pending capture)*
+- **Reels Spinning:** `Assets/Documentation/Screenshots/reels_spinning.png` *(Pending capture)*
+- **Winning Combination:** `Assets/Documentation/Screenshots/winning_combination.png` *(Pending capture)*
+
+---
+
+## Game Features
+- **3×3 Reel Matrix:** Three vertical reels with three visible rows each, clipped cleanly via `RectMask2D` inside the casino cabinet.
 - **Weighted Random Symbol Generation:** `SymbolData` ScriptableObjects with configurable `SelectionWeight` and `PayoutMultiplier`.
 - **Staggered Reel Spinning:** Coroutine-based reel animations with staggered left-to-right stopping and zero `Update()` loops.
 - **Betting & Economy:** Cycle bets (`10`, `25`, `50`, `100`), credit deduction on spin, insufficient-credit protection, and animated credit count-up on wins.
-- **Middle Payline & Status Display:** Subtle gold-bordered middle payline highlight with win pulse, plus a compact `SPIN RESULT` status panel.
+- **Middle Payline & Status Display:** Gold-bordered middle payline highlight with win pulse, plus a compact `SPIN RESULT` status panel.
 - **Audio:** Mechanical reel spin audio (`Reel_Spin_Stop.wav.mp3`) with smooth fade-out and a `SOUND: ON / OFF` toggle.
 
-## Controls & Gameplay
-- **BET - / BET +:** Decrease or increase your current bet (`10`, `25`, `50`, `100`), capped by available credits.
-- **SPIN:** Deducts the current bet, spins all three reels, and evaluates the middle horizontal payline. Matching all 3 middle-row symbols awards `Bet × PayoutMultiplier`.
-- **SOUND: ON / OFF:** Mutes or unmutes all game audio.
+## Gameplay Instructions
+1. Use **BET -** / **BET +** to select your wager (`10`, `25`, `50`, or `100`).
+2. Click **SPIN** to deduct the current bet, spin all three reels, and evaluates the middle horizontal payline.
+3. Wait for all three reels to stop from left to right.
+4. If all three middle-row symbols match, you win **Bet × Symbol PayoutMultiplier**.
+5. Use **SOUND: ON / OFF** in the top-right corner to mute or unmute game audio.
 
-## Technologies
-- **Engine:** Unity 6 (`6000.7.0f1`)
-- **Render Pipeline:** Universal Render Pipeline (URP) 2D
-- **UI:** uGUI + TextMeshPro
-- **Language:** C#
+## Betting & Payouts
+- **Starting Credits:** `1000`
+- **Available Bets:** `10`, `25`, `50`, `100` (capped by available credits)
+- **Payline:** Middle horizontal row across all 3 reels
+- **Payout Formula:** `CurrentBet × MatchedSymbol.PayoutMultiplier`
 
-## Project Structure
+## Technologies Used
+| Component | Technology |
+| :--- | :--- |
+| Engine | Unity 6 (`6000.7.0f1`) |
+| Render Pipeline | Universal Render Pipeline (URP) 2D |
+| UI & Typography | uGUI + TextMeshPro |
+| Language | C# |
+| Audio | Unity `AudioSource` / `AudioListener` |
+
+## Unity Project Structure
 ```text
 Assets/
 ├── Audio/              # Reel_Spin_Stop.wav.mp3
@@ -38,21 +61,22 @@ Assets/
 └── Sprites/SlotMachine/# Supplied casino artwork & RoundedButton.png
 ```
 
-## How to Open & Run
-1. Open `C:\UnityProjects\SlotMachineGame` in **Unity Hub** using **Unity 6 (`6000.7.0f1`)**.
-2. Open `Assets/Scenes/SampleScene.unity`.
-3. Press **Play** in the Unity Editor.
+## Installation & Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/sreecharantomail-arch/Unity-Slot-Machine.git
+   ```
+2. Open the project folder in **Unity Hub** using **Unity 6 (`6000.7.0f1`)**.
+3. Open `Assets/Scenes/SampleScene.unity` and press **Play**.
 
 ## WebGL Build Instructions
 1. Open **File → Build Profiles** (or **Build Settings**).
-2. Select **WebGL** and ensure `Assets/Scenes/SampleScene.unity` is in the scene list.
-3. Click **Build And Run** (or **Build** to output to a folder for hosting).
+2. Select **WebGL** and ensure `Assets/Scenes/SampleScene.unity` is included.
+3. Click **Build And Run** (or **Build** to export for static web hosting).
 
-## Screenshots
-- *[Placeholder: Add gameplay screenshot here]*
-- *[Placeholder: Add win state screenshot here]*
+## QA Testing Summary
+- **12 / 12** manual Unity Play Mode QA tests passed (reels, weighted RNG, staggered stopping, middle payline, payouts, bet limits, insufficient credits, control locking, audio, and 0 Console errors). See [QA_REPORT.md](QA_REPORT.md) for the full breakdown.
 
 ## Credits & Acknowledgements
 - Supplied slot machine artwork and symbol sprites (`Slot_Machine.zip`).
 - Sound effect sourced from Pixabay (`Reel_Spin_Stop.wav.mp3`).
-
