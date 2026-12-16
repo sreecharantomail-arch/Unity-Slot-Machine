@@ -70,10 +70,15 @@ Assets/
 2. Open the project folder in **Unity Hub** using **Unity 6 (`6000.7.0f1`)**.
 3. Open `Assets/Scenes/SampleScene.unity` and press **Play**.
 
-## WebGL Build Instructions
-1. Open **File → Build Profiles** (or **Build Settings**).
-2. Select **WebGL** and ensure `Assets/Scenes/SampleScene.unity` is included.
-3. Click **Build And Run** (or **Build** to export for static web hosting).
+## WebGL Build
+A playable WebGL build is included in [`WebGL-Build/`](WebGL-Build/):
+- `WebGL-Build/index.html`
+- `WebGL-Build/Build/`
+- `WebGL-Build/TemplateData/`
+
+### Running the WebGL Build
+- **Local Server:** Serve `WebGL-Build/` with any static HTTP server (e.g. `npx serve WebGL-Build` or `python -m http.server`) and open `index.html` in your browser.
+- **Rebuild in Unity:** Open **File → Build Profiles**, select **WebGL**, ensure `Assets/Scenes/SampleScene.unity` is included, and click **Build And Run**.
 
 ## QA Testing Summary
 - **12 / 12** manual Unity Play Mode QA tests passed (reels, weighted RNG, staggered stopping, middle payline, payouts, bet limits, insufficient credits, control locking, audio, and 0 Console errors). See [QA_REPORT.md](QA_REPORT.md) for the full breakdown.
